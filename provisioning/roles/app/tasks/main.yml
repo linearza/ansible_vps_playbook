@@ -1,0 +1,33 @@
+- name: Clone Backend Repo
+  git:
+    repo: "{{ repo_url }}"
+    dest: "{{ deploy_dir }}"
+    version: master
+    force: yes
+
+- name: Install Ruby Gems
+  command: bundle install --deployment --without development test
+  args:
+    chdir: "{{ deploy_dir }}/backend"
+
+- name: Run Database Migrations
+  command: bundle exec rails db:migrate
+  args:
+    chdir: "{{ deploy_dir }}/backend"
+    creates: "{{ deploy_dir }}/backend/tmp/migrate.lock"
+
+- name: Install Frontend Dependencies
+  command: npm install
+  args:
+    chdir: "{{ deploy_dir }}/frontend"
+
+- name: Build Frontend
+  command: "{{ frontend_build_command }}"
+  args:
+    chdir: "{{ deploy_dir }}/frontend"
+
+- name: Restart Puma Service
+  systemd:
+    name: "puma_{{ app_name }}"
+    state: restarted
+    daemon_reload: yes

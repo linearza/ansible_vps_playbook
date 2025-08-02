@@ -1,0 +1,27 @@
+---
+- name: Install Certbot
+  apt:
+    name: certbot
+    state: present
+    update_cache: yes
+
+- name: Install python3-certbot-nginx
+  apt:
+    name: python3-certbot-nginx
+    state: present
+
+- name: Obtain SSL certificates with Certbot
+  command: >
+    certbot certonly --webroot
+    --webroot-path /var/www/letsencrypt
+    --email {{ ssl_email }}
+    --agree-tos
+    --non-interactive
+    -d {{ domain_name }}
+  args:
+    creates: /etc/letsencrypt/live/{{ domain_name }}/fullchain.pem
+
+- name: Reload NGINX after SSL certificates are installed
+  service:
+    name: nginx
+    state: reloaded

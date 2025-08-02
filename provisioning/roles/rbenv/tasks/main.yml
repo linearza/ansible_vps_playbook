@@ -1,0 +1,21 @@
+---
+- name: Clone rbenv
+  git:
+    repo: 'https://github.com/rbenv/rbenv.git'
+    dest: ~/.rbenv
+    update: no
+
+- name: Clone ruby-build
+  git:
+    repo: 'https://github.com/rbenv/ruby-build.git'
+    dest: ~/.rbenv/plugins/ruby-build
+    update: no
+
+- name: Install Ruby 3.3.4
+  shell: |
+    export PATH="$HOME/.rbenv/bin:$PATH"
+    eval "$(rbenv init -)"
+    rbenv install -s 3.3.4
+    rbenv global 3.3.4
+  args:
+    executable: /bin/bash

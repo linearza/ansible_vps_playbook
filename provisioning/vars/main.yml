@@ -1,0 +1,16 @@
+app_name: myapp
+domain_name: "{{ app_name }}.yourdomain.com"
+
+rails_env: production
+
+postgres_user: "{{ app_name }}_db_user"
+postgres_password: "{{ vault_postgres_password }}"  # Recommend to use Vault/Ansible Vault
+postgres_db: "{{ app_name }}_production"
+
+deploy_user: ubuntu
+deploy_dir: /var/www/{{ app_name }}
+repo_url: git@github.com:your-org/{{ app_name }}.git
+frontend_build_command: npm run build --environment=production
+frontend_dir: frontend/dist
+backend_dir: backend
+puma_socket: "{{ deploy_dir }}/backend/tmp/sockets/puma.sock"

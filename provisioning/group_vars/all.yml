@@ -1,0 +1,6 @@
+app_name: myapp              # Change this per project
+domain_name: myapp.example.com
+ssl_email: your-email@example.com
+deploy_user: ubuntu
+deploy_dir: /var/www/{{ app_name }}
+repo_url: git@github.com:your-org/{{ app_name }}.git

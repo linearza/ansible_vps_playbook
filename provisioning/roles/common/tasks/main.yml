@@ -1,0 +1,17 @@
+---
+- name: Update APT cache
+  apt: update_cache=yes
+
+- name: Install common packages
+  apt:
+    name:
+      - build-essential
+      - libssl-dev
+      - curl
+      - git
+      - nodejs
+      - yarn
+      - nginx
+      - postgresql
+      - libpq-dev
+    state: present

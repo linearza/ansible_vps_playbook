@@ -1,0 +1,14 @@
+[Unit]
+Description=Puma HTTP Server for {{ app_name }}
+After=network.target
+
+[Service]
+Type=simple
+User={{ deploy_user }}
+WorkingDirectory={{ deploy_dir }}/backend
+Environment=RAILS_ENV=production
+ExecStart={{ deploy_dir }}/backend/bin/bundle exec puma -C config/puma.rb
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

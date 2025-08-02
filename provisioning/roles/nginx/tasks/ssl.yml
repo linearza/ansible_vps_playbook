@@ -1,0 +1,26 @@
+- name: Install Certbot
+  apt:
+    name: certbot
+    state: present
+    update_cache: yes
+
+- name: Create webroot for Let's Encrypt challenges
+  file:
+    path: /var/www/letsencrypt
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+
+- name: Obtain SSL certificate from Let's Encrypt
+  command: >
+    certbot certonly --webroot -w /var/www/letsencrypt
+    -d {{ domain_name }} --email youremail@example.com
+    --agree-tos --non-interactive
+  args:
+    creates: /etc/letsencrypt/live/{{ domain_name }}/fullchain.pem
+
+- name: Reload Nginx after SSL issuance
+  service:
+    name: nginx
+    state: reloaded
